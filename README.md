@@ -6,27 +6,21 @@ The website serves as the primary digital presence for the UTD Science Communica
 
 Core Features
 
-The site is structured into the following main sections:
+The site is structured into these sections:
 
 Home: Introductory page with a welcome message and calls to action.
 
-About Us: Details on the club's history, mission, and community structure.
+About Us: Details on the club's history, mission, etc.
 
-Articles: A collection of published scientific stories and features.
+Articles: A collection of published scientific stories (WIP).
 
-The Science Hub: A resource section for scientific exploration.
+The project is made with:
 
-Technology Stack
-This project is built using modern web technologies:
+React/JavaScript: The primary frontend framework and language, indicated by files like App.js and index.js.
 
-Frontend Framework: React
+Firebase: Used for web hosting and deployment, confirmed by configuration files and the console showing deployment to https://utd-scc.web.app.
 
-Language: JavaScript (JS)
-
-Styling: [Add your CSS Framework/Library here, e.g., Tailwind CSS, Styled Components, etc.]
-
-Getting Started
-To set up and run a local copy of this project, you will need Node.js and npm (or yarn) installed on your machine.
+HTML/CSS: The foundational web languages for structure and styling (index.html and App.css).
 
 Prerequisites
 

@@ -305,7 +305,7 @@
   }
 
   .hero-collage .collage-image-1 {
-    height: 180px;
+    height: 140px;
     transform: translate(-50px, -10px);
   }
 
@@ -314,7 +314,7 @@
   }
 
   .hero-collage .collage-image-2 {
-    height: 200px;
+    height: 160px;
     transform: translate(50px, 10px);
   }
 
@@ -323,7 +323,7 @@
   }
 
   .hero-collage .collage-image-3 {
-    height: 180px;
+    height: 140px;
     transform: translate(-50px, -10px);
   }
 
@@ -332,7 +332,7 @@
   }
 
   .hero-collage .collage-image-4 {
-    height: 200px;
+    height: 160px;
     transform: translate(50px, 10px);
   }
 
@@ -346,6 +346,11 @@
 
   .about-content {
     gap: 35px;
+    grid-template-columns: 1fr;
+  }
+
+  .about-text-group {
+    text-align: left;
   }
 
   .about-story-title {
@@ -360,7 +365,8 @@
   }
 
   .about-chair-image {
-    max-width: 100%;
+    max-width: 280px;
+    width: 100%;
   }
 }
 
@@ -393,7 +399,7 @@
   }
 
   .hero-collage .collage-image-1 {
-    height: 160px;
+    height: 120px;
     transform: translate(-50px, 0);
   }
 
@@ -402,7 +408,7 @@
   }
 
   .hero-collage .collage-image-2 {
-    height: 160px;
+    height: 120px;
     transform: translate(50px, 0);
   }
 
@@ -411,7 +417,7 @@
   }
 
   .hero-collage .collage-image-3 {
-    height: 160px;
+    height: 120px;
     transform: translate(-50px, 0);
   }
 
@@ -420,7 +426,7 @@
   }
 
   .hero-collage .collage-image-4 {
-    height: 160px;
+    height: 120px;
     transform: translate(50px, 0);
   }
 
@@ -441,6 +447,11 @@
 
   .about-content {
     gap: 30px;
+    grid-template-columns: 1fr;
+  }
+
+  .about-text-group {
+    text-align: left;
   }
 
   .about-story-title {
@@ -452,5 +463,10 @@
     font-size: 1rem;
     margin-bottom: 20px;
     line-height: 1.65;
+  }
+
+  .about-chair-image {
+    max-width: 250px;
+    width: 100%;
   }
 }

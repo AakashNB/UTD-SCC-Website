@@ -12,9 +12,13 @@ function App() {
   const imageRefs = useRef([]);
 
   useEffect(() => {
-    const observerOptions = {
-      threshold: 0.2,
-      rootMargin: '0px 0px -50px 0px'
+    // More sensitive threshold for mobile devices
+    const getObserverOptions = () => {
+      const isMobile = window.innerWidth <= 768;
+      return {
+        threshold: isMobile ? 0.1 : 0.2,
+        rootMargin: isMobile ? '0px 0px -30px 0px' : '0px 0px -50px 0px'
+      };
     };
 
     const observer = new IntersectionObserver((entries) => {
@@ -23,8 +27,9 @@ function App() {
           entry.target.classList.add('fade-in-visible');
         }
       });
-    }, observerOptions);
+    }, getObserverOptions());
 
+    // Observe all images
     imageRefs.current.forEach((ref) => {
       if (ref) observer.observe(ref);
     });

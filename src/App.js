@@ -5,6 +5,7 @@ import jellyFish from './Images/jelly_fish.avif';
 import wtfAlien from './Images/wtf_alien.avif';
 import space from './Images/space.avif';
 import science from './Images/science.avif';
+import blueBook from './Images/blue_book.avif';
 document.body.style.background = '#000';
 document.body.style.color = '#fff';
 
@@ -43,6 +44,19 @@ function App() {
 
   return (
     <div className="App">
+      {/* HEADER/NAVBAR */}
+      <header className="top-header">
+        <div className="header-left">
+          <img src={blueBook} alt="UTD Science Communications Club Logo" className="header-logo" />
+          <span className="header-club-name">UTD Science Communications Club</span>
+        </div>
+        <nav className="header-nav">
+          <a href="#home" className="nav-link active">Home</a>
+          <a href="#about" className="nav-link">About Us</a>
+          <a href="#articles" className="nav-link">Articles</a>
+        </nav>
+      </header>
+
       {/* HERO SECTION */}
       <section className="hero-section">
         <h1 className="hero-title">The Science Hub</h1>

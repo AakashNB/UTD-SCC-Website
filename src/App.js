@@ -1,4 +1,5 @@
 import './App.css';
+import { useEffect, useRef } from 'react';
 import blackChair from './Images/black_chair.avif';
 import jellyFish from './Images/jelly_fish.avif';
 import wtfAlien from './Images/wtf_alien.avif';
@@ -8,6 +9,33 @@ document.body.style.background = '#000';
 document.body.style.color = '#fff';
 
 function App() {
+  const imageRefs = useRef([]);
+
+  useEffect(() => {
+    const observerOptions = {
+      threshold: 0.2,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('fade-in-visible');
+        }
+      });
+    }, observerOptions);
+
+    imageRefs.current.forEach((ref) => {
+      if (ref) observer.observe(ref);
+    });
+
+    return () => {
+      imageRefs.current.forEach((ref) => {
+        if (ref) observer.unobserve(ref);
+      });
+    };
+  }, []);
+
   return (
     <div className="App">
       {/* HERO SECTION */}
@@ -19,21 +47,25 @@ function App() {
         <button className="join-btn">Join the Club</button>
         <div className="hero-collage">
           <img
+            ref={(el) => (imageRefs.current[0] = el)}
             src={jellyFish}
             className="collage-image collage-image-1"
             alt="Jellyfish"
           />
           <img
+            ref={(el) => (imageRefs.current[1] = el)}
             src={science}
             className="collage-image collage-image-2"
             alt="Science"
           />
           <img
+            ref={(el) => (imageRefs.current[2] = el)}
             src={space}
             className="collage-image collage-image-3"
             alt="Outer space science"
           />
           <img
+            ref={(el) => (imageRefs.current[3] = el)}
             src={wtfAlien}
             className="collage-image collage-image-4"
             alt="Painting of an alien"

@@ -6,6 +6,9 @@ import wtfAlien from './Images/wtf_alien.avif';
 import space from './Images/space.avif';
 import science from './Images/science.avif';
 import blueBook from './Images/blue_book.avif';
+import classroomImage from './Images/classroom.avif';
+import collaborationImage from './Images/collaboration.avif';
+import presentationImage from './Images/presentation.avif';
 document.body.style.background = '#000';
 document.body.style.color = '#fff';
 
@@ -180,24 +183,24 @@ function App() {
           </p>
           <div className="articles-grid">
             <div className="article-card">
-              <img src={science} alt="Science article" className="article-image" />
-              <h3 className="article-card-title">The Future of Scientific Discovery</h3>
+              <img src={classroomImage} alt="Classroom learning environment" className="article-image" />
+              <h3 className="article-card-title">Innovative Learning Spaces</h3>
               <p className="article-card-description">
-                Discover how modern technology is revolutionizing the way we approach scientific research and innovation.
+                Discover how modern classroom environments enhance scientific education and foster collaborative learning experiences.
               </p>
             </div>
             <div className="article-card">
-              <img src={space} alt="Space article" className="article-image" />
-              <h3 className="article-card-title">Exploring the Cosmos</h3>
+              <img src={collaborationImage} alt="Students collaborating" className="article-image" />
+              <h3 className="article-card-title">Collaborative Science</h3>
               <p className="article-card-description">
-                Journey through the mysteries of outer space and learn about the latest discoveries in astronomy.
+                Explore how teamwork and collaboration drive scientific breakthroughs and innovation in research.
               </p>
             </div>
             <div className="article-card">
-              <img src={jellyFish} alt="Marine biology article" className="article-image" />
-              <h3 className="article-card-title">Marine Biology Insights</h3>
+              <img src={presentationImage} alt="UTD Science Communications presentation" className="article-image" />
+              <h3 className="article-card-title">Science Communication</h3>
               <p className="article-card-description">
-                Dive deep into the fascinating world of marine life and ocean ecosystems.
+                Learn about effective ways to communicate complex scientific concepts and share knowledge with diverse audiences.
               </p>
             </div>
           </div>

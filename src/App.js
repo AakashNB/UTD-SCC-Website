@@ -11,6 +11,28 @@ document.body.style.color = '#fff';
 
 function App() {
   const imageRefs = useRef([]);
+  const homeRef = useRef(null);
+  const aboutRef = useRef(null);
+  const articlesRef = useRef(null);
+
+  // Smooth scroll function
+  const scrollToSection = (ref) => {
+    if (ref && ref.current) {
+      const header = document.querySelector('.top-header');
+      const headerHeight = header ? header.offsetHeight + 20 : 100; // Add 20px padding
+      
+      // Get the element's position relative to the document
+      const element = ref.current;
+      const elementTop = element.offsetTop;
+      const offsetPosition = elementTop - headerHeight;
+
+      // Scroll to the position
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: 'smooth'
+      });
+    }
+  };
 
   useEffect(() => {
     // More sensitive threshold for mobile devices
@@ -51,19 +73,51 @@ function App() {
           <span className="header-club-name">UTD Science Communications Club</span>
         </div>
         <nav className="header-nav">
-          <a href="#home" className="nav-link active">Home</a>
-          <a href="#about" className="nav-link">About Us</a>
-          <a href="#articles" className="nav-link">Articles</a>
+          <a 
+            href="#home" 
+            className="nav-link active"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToSection(homeRef);
+            }}
+          >
+            Home
+          </a>
+          <a 
+            href="#about" 
+            className="nav-link"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToSection(aboutRef);
+            }}
+          >
+            About Us
+          </a>
+          <a 
+            href="#articles" 
+            className="nav-link"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToSection(articlesRef);
+            }}
+          >
+            Articles
+          </a>
         </nav>
       </header>
 
       {/* HERO SECTION */}
-      <section className="hero-section">
+      <section id="home" ref={homeRef} className="hero-section">
         <h1 className="hero-title">The Science Hub</h1>
         <p className="hero-description">
           Welcome to our platform dedicated to scientific storytelling. Join us in exploring the wonders of science and innovation.
         </p>
-        <button className="join-btn">Join the Club</button>
+        <button 
+          className="join-btn"
+          onClick={() => scrollToSection(articlesRef)}
+        >
+          Join the Club
+        </button>
         <div className="hero-collage">
           <img
             ref={(el) => (imageRefs.current[0] = el)}
@@ -93,7 +147,7 @@ function App() {
       </section>
 
       {/* ABOUT SECTION */}
-      <section className="about-section">
+      <section id="about" ref={aboutRef} className="about-section">
         <div className="about-content">
           <div className="about-image-group">
             <img
@@ -107,7 +161,45 @@ function App() {
             <p className="about-story">
               The UTD Science Communications Club is a vibrant community passionate about sharing the marvels of science through compelling narratives. We aim to inspire curiosity and foster a deeper understanding of scientific concepts through engaging content and activities. Join us on this enlightening journey!
             </p>
-            <button className="learn-more-btn">Learn More</button>
+            <button 
+              className="learn-more-btn"
+              onClick={() => scrollToSection(articlesRef)}
+            >
+              Learn More
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* ARTICLES SECTION */}
+      <section id="articles" ref={articlesRef} className="articles-section">
+        <div className="articles-content">
+          <h2 className="articles-title">Featured Articles</h2>
+          <p className="articles-description">
+            Explore our collection of science articles, research insights, and thought-provoking content.
+          </p>
+          <div className="articles-grid">
+            <div className="article-card">
+              <img src={science} alt="Science article" className="article-image" />
+              <h3 className="article-card-title">The Future of Scientific Discovery</h3>
+              <p className="article-card-description">
+                Discover how modern technology is revolutionizing the way we approach scientific research and innovation.
+              </p>
+            </div>
+            <div className="article-card">
+              <img src={space} alt="Space article" className="article-image" />
+              <h3 className="article-card-title">Exploring the Cosmos</h3>
+              <p className="article-card-description">
+                Journey through the mysteries of outer space and learn about the latest discoveries in astronomy.
+              </p>
+            </div>
+            <div className="article-card">
+              <img src={jellyFish} alt="Marine biology article" className="article-image" />
+              <h3 className="article-card-title">Marine Biology Insights</h3>
+              <p className="article-card-description">
+                Dive deep into the fascinating world of marine life and ocean ecosystems.
+              </p>
+            </div>
           </div>
         </div>
       </section>

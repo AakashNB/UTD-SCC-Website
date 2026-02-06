@@ -1,3 +1,5 @@
+Rachel Aghedo designing the original site hosted on Wix.
+
 UTD Science Communications Club Website
 This is the official repository for the UTD Science Communications Club website, a platform dedicated to scientific storytelling and fostering a deeper understanding of science and innovation.
 
